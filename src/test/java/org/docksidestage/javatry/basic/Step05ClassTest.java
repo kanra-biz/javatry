@@ -21,7 +21,7 @@ import org.docksidestage.bizfw.basic.buyticket.TicketBooth.TicketShortMoneyExcep
 import org.docksidestage.bizfw.basic.buyticket.TicketBuyResult;
 import org.docksidestage.unit.PlainTestCase;
 
-// TODO ishido authorお願いします by jflute (2026/11/18)
+// done ishido authorお願いします by jflute (2026/11/18)
 /**
  * The test of class. <br>
  * Operate exercise as javadoc. If it's question style, write your answer before test execution. <br>
@@ -161,7 +161,7 @@ public class Step05ClassTest extends PlainTestCase {
         // リファクタリングの踊り場を作る、みたいな感じ。
     }
 
-    // TODO jflute 次回1on1ここから (2026/11/18)
+    // done jflute 次回1on1ここから (2026/11/18)
     /**
      * Recycle duplicate logics between one-day and two-day by e.g. private method in class. (And confirm result of both before and after) <br>
      * (OneDayとTwoDayで冗長なロジックがあったら、クラス内のprivateメソッドなどで再利用しましょう (修正前と修正後の実行結果を確認))
@@ -207,6 +207,7 @@ public class Step05ClassTest extends PlainTestCase {
     }
 
     // ここまで終了
+    // TODO jflute 次回1on1ここから (2026/12/04)
 
     /**
      * Now you can use only one in spite of two-day passport, so fix Ticket to be able to handle plural days. <br>

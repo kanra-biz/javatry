@@ -1,5 +1,6 @@
 package org.docksidestage.bizfw.basic.buyticket;
 
+// TODO ishido javadoc直下の空行削除。他のクラスと細かい体裁も統一しましょう by jflute (2026/12/04)
 /**
  * @author kanra-biz
  */
@@ -23,6 +24,7 @@ public class TicketBuyResult {
     // ===================================================================================
     //                                                                       processTicket
     //                                                                       =============
+    // TODO jflute 次回深堀りで (2026/12/04)
     public Ticket getTicket() {
         Ticket returnTicket = new Ticket(displayPrice);
         return returnTicket;
@@ -35,5 +37,6 @@ public class TicketBuyResult {
         return displayPrice;
     }
 
+    // TODO ishido 括弧の改行、降りてたり降りてなかったり、統一感は出したい by jflute (2026/12/04)
     public int getChange(){ return change; }
 }

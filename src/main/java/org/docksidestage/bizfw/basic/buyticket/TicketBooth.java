@@ -27,6 +27,7 @@ public class TicketBooth {
     //                                                                          ==========
     private static final int MAX_QUANTITY = 10;
     private static final int ONE_DAY_PRICE = 7400; // when 2019/06/15
+    // TODO ishido とう (TOW) になっている by jflute (2026/12/04)
     private static final int TOW_DAY_PRICE = 13200;
 
     // ===================================================================================
@@ -53,6 +54,8 @@ public class TicketBooth {
     // * @throws TicketSoldOutException ブース内のチケットが売り切れだったら
     // * @throws TicketShortMoneyException 買うのに金額が足りなかったら
     // */
+    // TODO ishido javadoc, 戻り値を追加しているので、@returnを追加しましょう by jflute (2026/12/04)
+    // (日本語でOKです)
     /**
      * Buy one-day passport, method for park guest.
      * @param handedMoney The money (amount) handed over from park guest. (NotNull, NotMinus)
@@ -60,6 +63,7 @@ public class TicketBooth {
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      */
     public Ticket buyOneDayPassport(Integer handedMoney) {
+        // TODO ishido ONE_DAY...部分が多いとコピペ時にミス起こりやすいので、せめて変数抽出してしましょう by jflute (2026/12/04)
         isAffordable(handedMoney, ONE_DAY_PRICE);
         isSoldOut(ONE_DAY_PRICE);
         change = trade(handedMoney, ONE_DAY_PRICE);
@@ -81,9 +85,55 @@ public class TicketBooth {
         }
     }
     // memo => voidなのにisから始まる命名で良いのか？
+    // TODO ishido isというメソッド名をどうにか by jflute (2026/12/04)
+    // $isはだいたいbooleanを戻すときのイメージ、元々boolean戻しのイメージだったけど...
+    // で確かに、"命名で良いのか？" の通り、多くの人がbooleanを戻してるだろうとほぼ思ってしまう。
+    // なので、throwしてる感(エラーで落としてる感)のあるメソッド名にしたいところ。
+    // (判定だけじゃなく後処理もしてるイメージ)
+    // $validate, でもちょっと意味広いかも？
+    // validate全然悪くない。あえて少し気にするとしたら、validateが入力チェック感が強い。
+    // Affordableは全然良い、SoldOutが少しためらうくらい。でも80,90点くらい行ってる感じ。
+    // validateにしたとして...
+    // o validateAffordable() // 買えるかどうかをvalidateする → Affordableじゃなければ例外
+    // o validateSoldOut()    // 売り切れかどうかをvalidateする → SoldOutだったら例外
+    // validateの後ろは正しいのが来るのか？間違いが来るのか？
+    // $学生時代はバラバラだったかも
+    // jfluteの知ってる範囲では決まりがない印象。(仮にあったとしても世に浸透してるか!?)
+    // (↑実際どうだろう？)
+    // validateの後はチェックする対象物が来るだけで結果を目的語にするイメージが少ない。
+    // よくあるイメージは validateHandedMoney() というような感じ。
+    // あとはSoldOutの方は validateQuantity() も悪くない。
+    // 少し意味をぼかしているのが、なんのチェックしてるのかがメソッドには現れない。
+    // 広い意味になるので、直感的ではない一方で、他のチェックも入れることができる。
+    // validateHandedMoney() の中に assertAffordable() があってもいい。
+    //
+    // validateSoldOut() → 文脈でわかるけど、文脈に頼らなくてもわかるようにしたいところ
+    // checkSoldOut()も同じ話。ちょっと曖昧になりがちな言葉たち。
+    // 
+    // assertAffordable() → これは正しい方が目的語に来るブランドが高い。
+    // かつ、Affordableじゃなかったら例外が投げられる感が強い。
+    //
+    // validateは例外投げるイメージ強い。
+    // checkはどっちもありえる。boolean戻しも例外も、その他もありえる印象。
+    //
+    // まとめると...
+    //
+    // 良し悪しの明確さ: assert
+    // やることの明確さ: assert, (validate)
+    // 例外throw感: assert, validate, (check)
+    //
+    // 逆に言うと、assertは曖昧にしづらい言葉。
+    // 広いvalidateメソッドの中で、assertメソッドを呼ぶとか全然アリ。
+    //
+    // 言葉によって抽象度が変わる。
+    // ぼくらは普段から抽象度をコントロールして会話している。
+    // $イメージある
+    // 抽象度にいっぱい頼ってる。抽象度には意図が入ったりもする。
 
+    // TODO ishido メソッド名の後ろ、空白が空いている by jflute (2026/12/04)
     private void isSoldOut (Integer entranceFee) {
         // 修正時点で入園料金はあるが入園日数はないので、料金からチケットの枚数を判断している
+        // TODO ishido ↑の思いを実現してみてください。 by jflute (2026/12/04)
         if (entranceFee == ONE_DAY_PRICE) {
             if (quantity <= 0) {
                 throw new TicketSoldOutException("Sold out");
@@ -103,6 +153,16 @@ public class TicketBooth {
         } else {
             salesProceeds = entranceFee;
         }
+        // TODO ishido インスタンス変数に格納する箇所が二箇所あるので、どちらかに統一 by jflute (2026/12/04)
+        // $private内に留めるがいいかな、quantityとかはそうしている
+        // $でもControllerやModelの感覚で言うとデータはいじらない方が...
+        // まず、統一感ってとことの感覚はとても素晴らしい。自分もそう思う。
+        // レイヤードアーキテクチャの世界の話と、純粋Javaだけのオブジェクト指向の話と、
+        // ちょっと変わるところはあるので、ここだとメソッドは...
+        // というかオブジェクト指向によるメソッドは「データを取り扱うところ」なので、
+        // 堂々とインスタンス変数はいじってOKです。参照もOKだし更新もOK。
+        //
+        // ということで、統一感をとにかく取ってくれればというところ。
         change = handedMoney - entranceFee;
         return change;
     }
