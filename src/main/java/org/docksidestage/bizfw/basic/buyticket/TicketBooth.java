@@ -18,6 +18,7 @@ package org.docksidestage.bizfw.basic.buyticket;
 // TODO ishido JavaDoc, author追加お願いします by jflute (2026/11/18)
 /**
  * @author jflute
+ * @author kanra-biz
  */
 public class TicketBooth {
 
@@ -58,35 +59,51 @@ public class TicketBooth {
      * @throws TicketSoldOutException When ticket in booth is sold out.
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      */
-    public void buyOneDayPassport(Integer handedMoney) {
-        if (handedMoney < ONE_DAY_PRICE) {
+    public Ticket buyOneDayPassport(Integer handedMoney) {
+        isAffordable(handedMoney, ONE_DAY_PRICE);
+        isSoldOut(ONE_DAY_PRICE);
+        change = trade(handedMoney, ONE_DAY_PRICE);
+        Ticket returnTicket = new Ticket(ONE_DAY_PRICE);
+        return returnTicket;
+    }
+
+    public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
+        isAffordable(handedMoney, TOW_DAY_PRICE);
+        isSoldOut(TOW_DAY_PRICE);
+        change = trade(handedMoney, TOW_DAY_PRICE);
+        TicketBuyResult returnTicket = new TicketBuyResult(TOW_DAY_PRICE, change);
+        return returnTicket;
+    }
+
+    private void isAffordable(Integer handedMoney, Integer entranceFee) {
+        if (handedMoney < entranceFee) {
             throw new TicketShortMoneyException("Short money: " + handedMoney);
         }
-        if (quantity <= 0) {
-            throw new TicketSoldOutException("Sold out");
-        }
-        --quantity;
-        if (salesProceeds != null) { // second or more purchase
-            salesProceeds = salesProceeds + ONE_DAY_PRICE;
-        } else { // first purchase
-            salesProceeds = ONE_DAY_PRICE;
+    }
+    // memo => voidなのにisから始まる命名で良いのか？
+
+    private void isSoldOut (Integer entranceFee) {
+        // 修正時点で入園料金はあるが入園日数はないので、料金からチケットの枚数を判断している
+        if (entranceFee == ONE_DAY_PRICE) {
+            if (quantity <= 0) {
+                throw new TicketSoldOutException("Sold out");
+            }
+            --quantity;
+        } else if (entranceFee == TOW_DAY_PRICE) {
+            if (quantity <= 1) {
+                throw new TicketSoldOutException("Sold out");
+            }
+            quantity = quantity - 2;
         }
     }
 
-    public Integer buyTwoDayPassport(Integer handedMoney) {
-        if (handedMoney < TOW_DAY_PRICE) {
-            throw new TicketShortMoneyException("Short money: " + handedMoney);
+    private Integer trade (Integer handedMoney, Integer entranceFee) {
+        if (salesProceeds != null) {
+            salesProceeds = salesProceeds + entranceFee;
+        } else {
+            salesProceeds = entranceFee;
         }
-        if (quantity <= 1) {
-            throw new TicketSoldOutException("Sold out");
-        }
-        quantity = quantity - 2;
-        if (salesProceeds != null) { // second or more purchase
-            salesProceeds = salesProceeds + TOW_DAY_PRICE;
-        } else { // first purchase
-            salesProceeds = TOW_DAY_PRICE;
-        }
-        change = handedMoney - TOW_DAY_PRICE;
+        change = handedMoney - entranceFee;
         return change;
     }
 
