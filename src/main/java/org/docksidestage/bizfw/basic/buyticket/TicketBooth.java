@@ -15,6 +15,13 @@
  */
 package org.docksidestage.bizfw.basic.buyticket;
 
+// #1on1: $全体像を把握するコツは？ (2026/12/04)
+// プロジェクト構成からpackage構成までトップダウン
+// $自分でボトムアップでやってしまっていた
+// トップとボトムの両軸でやってみましょう。
+//
+// 一方で、コード読む地力も必要なので、積み重ね、ただ時間が掛かるので
+
 // TODO ishido JavaDoc, author追加お願いします by jflute (2026/11/18)
 /**
  * @author jflute
