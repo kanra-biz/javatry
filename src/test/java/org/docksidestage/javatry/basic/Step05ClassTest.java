@@ -206,7 +206,6 @@ public class Step05ClassTest extends PlainTestCase {
         log(twoDayPassport.getDisplayPrice() + change); // should be same as money
     }
 
-    // ここまで終了
     // TODO jflute 次回1on1ここから (2026/12/04)
 
     /**
@@ -215,6 +214,14 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_usePluralDays() {
         // your confirmation code here
+        TicketBooth booth = new TicketBooth();
+        int handedMoney = 13200;
+        TicketBuyResult buyResult = booth.buyTwoDayPassport(handedMoney);
+        Ticket tickets = buyResult.getTicket();
+        tickets.doInPark();
+        log(tickets.isAlreadyIn());
+        tickets.doInPark();
+        log(tickets.isAlreadyIn());
     }
 
     /**

@@ -23,6 +23,7 @@ package org.docksidestage.bizfw.basic.buyticket;
 // 一方で、コード読む地力も必要なので、積み重ね、ただ時間が掛かるので
 
 // TODO ishido JavaDoc, author追加お願いします by jflute (2026/11/18)
+// →前回完了
 /**
  * @author jflute
  * @author kanra-biz
@@ -34,8 +35,9 @@ public class TicketBooth {
     //                                                                          ==========
     private static final int MAX_QUANTITY = 10;
     private static final int ONE_DAY_PRICE = 7400; // when 2019/06/15
-    // TODO ishido とう (TOW) になっている by jflute (2026/12/04)
-    private static final int TOW_DAY_PRICE = 13200;
+    // TODO ishido とう (TWO) になっている by jflute (2026/12/04)
+    // →完了
+    private static final int TWO_DAY_PRICE = 13200;
 
     // ===================================================================================
     //                                                                           Attribute
@@ -63,36 +65,44 @@ public class TicketBooth {
     // */
     // TODO ishido javadoc, 戻り値を追加しているので、@returnを追加しましょう by jflute (2026/12/04)
     // (日本語でOKです)
+    // →完了
     /**
      * Buy one-day passport, method for park guest.
      * @param handedMoney The money (amount) handed over from park guest. (NotNull, NotMinus)
      * @throws TicketSoldOutException When ticket in booth is sold out.
      * @throws TicketShortMoneyException When the specified money is short for purchase.
+     * @return 購入するOneDayチケットを返す
      */
     public Ticket buyOneDayPassport(Integer handedMoney) {
         // TODO ishido ONE_DAY...部分が多いとコピペ時にミス起こりやすいので、せめて変数抽出してしましょう by jflute (2026/12/04)
-        isAffordable(handedMoney, ONE_DAY_PRICE);
-        isSoldOut(ONE_DAY_PRICE);
-        change = trade(handedMoney, ONE_DAY_PRICE);
-        Ticket returnTicket = new Ticket(ONE_DAY_PRICE);
+        // →完了
+        int price = ONE_DAY_PRICE;
+        int entryDays = 1;
+        assertAffordable(handedMoney, price);
+        assertBuyable(entryDays);
+        trade(handedMoney, price);
+        Ticket returnTicket = new Ticket(price, entryDays);
         return returnTicket;
     }
 
     public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
-        isAffordable(handedMoney, TOW_DAY_PRICE);
-        isSoldOut(TOW_DAY_PRICE);
-        change = trade(handedMoney, TOW_DAY_PRICE);
-        TicketBuyResult returnTicket = new TicketBuyResult(TOW_DAY_PRICE, change);
+        int price = TWO_DAY_PRICE;
+        int entryDays = 2;
+        assertAffordable(handedMoney, price);
+        assertBuyable(entryDays);
+        trade(handedMoney, price);
+        TicketBuyResult returnTicket = new TicketBuyResult(price, change, entryDays);
         return returnTicket;
     }
 
-    private void isAffordable(Integer handedMoney, Integer entranceFee) {
+    private void assertAffordable(Integer handedMoney, Integer entranceFee) {
         if (handedMoney < entranceFee) {
             throw new TicketShortMoneyException("Short money: " + handedMoney);
         }
     }
     // memo => voidなのにisから始まる命名で良いのか？
     // TODO ishido isというメソッド名をどうにか by jflute (2026/12/04)
+    // →完了
     // $isはだいたいbooleanを戻すときのイメージ、元々boolean戻しのイメージだったけど...
     // で確かに、"命名で良いのか？" の通り、多くの人がbooleanを戻してるだろうとほぼ思ってしまう。
     // なので、throwしてる感(エラーで落としてる感)のあるメソッド名にしたいところ。
@@ -138,29 +148,25 @@ public class TicketBooth {
     // 抽象度にいっぱい頼ってる。抽象度には意図が入ったりもする。
 
     // TODO ishido メソッド名の後ろ、空白が空いている by jflute (2026/12/04)
-    private void isSoldOut (Integer entranceFee) {
+    // →完了
+    private void assertBuyable(Integer entryDays) {
         // 修正時点で入園料金はあるが入園日数はないので、料金からチケットの枚数を判断している
         // TODO ishido ↑の思いを実現してみてください。 by jflute (2026/12/04)
-        if (entranceFee == ONE_DAY_PRICE) {
-            if (quantity <= 0) {
-                throw new TicketSoldOutException("Sold out");
-            }
-            --quantity;
-        } else if (entranceFee == TOW_DAY_PRICE) {
-            if (quantity <= 1) {
-                throw new TicketSoldOutException("Sold out");
-            }
-            quantity = quantity - 2;
+        // →完了
+        if (quantity < entryDays) {
+            throw new TicketSoldOutException("Sold out");
         }
+        quantity = quantity - entryDays;
     }
 
-    private Integer trade (Integer handedMoney, Integer entranceFee) {
+    private void trade(Integer handedMoney, Integer entranceFee) {
         if (salesProceeds != null) {
             salesProceeds = salesProceeds + entranceFee;
         } else {
             salesProceeds = entranceFee;
         }
         // TODO ishido インスタンス変数に格納する箇所が二箇所あるので、どちらかに統一 by jflute (2026/12/04)
+        // →完了
         // $private内に留めるがいいかな、quantityとかはそうしている
         // $でもControllerやModelの感覚で言うとデータはいじらない方が...
         // まず、統一感ってとことの感覚はとても素晴らしい。自分もそう思う。
@@ -171,7 +177,6 @@ public class TicketBooth {
         //
         // ということで、統一感をとにかく取ってくれればというところ。
         change = handedMoney - entranceFee;
-        return change;
     }
 
     public static class TicketSoldOutException extends RuntimeException {
