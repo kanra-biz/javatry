@@ -74,8 +74,16 @@ public class TicketBooth {
      * @return 購入するOneDayチケットを返す
      */
     public Ticket buyOneDayPassport(Integer handedMoney) {
-        // TODO ishido ONE_DAY...部分が多いとコピペ時にミス起こりやすいので、せめて変数抽出してしましょう by jflute (2026/12/04)
+        // done ishido ONE_DAY...部分が多いとコピペ時にミス起こりやすいので、せめて変数抽出してしましょう by jflute (2026/12/04)
         // →完了
+        // #1on1: $oneDayとtwoDayで構造がほぼ同じなのでさらに再利用してもいいのかも!? (2026/12/17)
+        // 良いと思います。流れは同じだし、逆に言うと、流れはコピペされちゃってるとも言える。
+        // assertAffordable()みたいな詳細ロジック(部品)は再利用できてるけど...
+        // それをどう呼ぶか？っていうコントロールロジック(流れ/組み立て)は実は冗長と言える。
+        // $DDDで同じようなドメインをまとめるのが好き、そこに通じるところがある。
+        // 基本は、「業務概念を見出して、概念が同じであれば再利用する」
+        // コードが同じだから再利用するのではなく、概念(意味)が同じだから再利用する。
+        // コードが同じがきっかけでも、概念が同じかどうか考えて、再利用判断する。
         int price = ONE_DAY_PRICE;
         int entryDays = 1;
         assertAffordable(handedMoney, price);
@@ -101,7 +109,7 @@ public class TicketBooth {
         }
     }
     // memo => voidなのにisから始まる命名で良いのか？
-    // TODO ishido isというメソッド名をどうにか by jflute (2026/12/04)
+    // done ishido isというメソッド名をどうにか by jflute (2026/12/04)
     // →完了
     // $isはだいたいbooleanを戻すときのイメージ、元々boolean戻しのイメージだったけど...
     // で確かに、"命名で良いのか？" の通り、多くの人がbooleanを戻してるだろうとほぼ思ってしまう。
@@ -147,11 +155,11 @@ public class TicketBooth {
     // $イメージある
     // 抽象度にいっぱい頼ってる。抽象度には意図が入ったりもする。
 
-    // TODO ishido メソッド名の後ろ、空白が空いている by jflute (2026/12/04)
+    // done ishido メソッド名の後ろ、空白が空いている by jflute (2026/12/04)
     // →完了
     private void assertBuyable(Integer entryDays) {
         // 修正時点で入園料金はあるが入園日数はないので、料金からチケットの枚数を判断している
-        // TODO ishido ↑の思いを実現してみてください。 by jflute (2026/12/04)
+        // done ishido ↑の思いを実現してみてください。 by jflute (2026/12/04)
         // →完了
         if (quantity < entryDays) {
             throw new TicketSoldOutException("Sold out");
@@ -165,7 +173,7 @@ public class TicketBooth {
         } else {
             salesProceeds = entranceFee;
         }
-        // TODO ishido インスタンス変数に格納する箇所が二箇所あるので、どちらかに統一 by jflute (2026/12/04)
+        // done ishido インスタンス変数に格納する箇所が二箇所あるので、どちらかに統一 by jflute (2026/12/04)
         // →完了
         // $private内に留めるがいいかな、quantityとかはそうしている
         // $でもControllerやModelの感覚で言うとデータはいじらない方が...

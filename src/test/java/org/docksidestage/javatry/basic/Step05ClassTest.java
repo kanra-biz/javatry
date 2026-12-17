@@ -206,7 +206,7 @@ public class Step05ClassTest extends PlainTestCase {
         log(twoDayPassport.getDisplayPrice() + change); // should be same as money
     }
 
-    // TODO jflute 次回1on1ここから (2026/12/04)
+    // done jflute 次回1on1ここから (2026/12/04)
 
     /**
      * Now you can use only one in spite of two-day passport, so fix Ticket to be able to handle plural days. <br>
